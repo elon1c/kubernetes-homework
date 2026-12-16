@@ -1,0 +1,6 @@
+# Low load: short calculation, few requests, long pause
+loadGenerator:
+  config:
+    requestInterval: 5
+    computeDuration: 1
+    concurrentRequests: 1

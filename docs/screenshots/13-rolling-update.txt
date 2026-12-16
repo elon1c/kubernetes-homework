@@ -1,0 +1,43 @@
+### Before
+{"application":"Kubernetes homework","message":"Hello from Python!"}
+
+### During rollout
+NAME                              READY   STATUS        RESTARTS   AGE
+python-backend-65c745d7b8-24wmj   0/1     Running       0          3s
+python-backend-65c745d7b8-8hj8w   0/1     Running       0          3s
+python-backend-65c745d7b8-t48wn   0/1     Running       0          3s
+python-backend-7c8cf5f7d7-452j4   1/1     Running       0          26s
+python-backend-7c8cf5f7d7-hc5v8   1/1     Running       0          32s
+python-backend-7c8cf5f7d7-jwdxx   1/1     Running       0          26s
+python-backend-7c8cf5f7d7-pmg4n   1/1     Running       0          32s
+python-backend-7c8cf5f7d7-px8nb   1/1     Terminating   0          32s
+### Requests during rollout
+200 200 200 200 200 200 200 200 200 200 
+deployment "python-backend" successfully rolled out
+### ReplicaSets
+NAME                        DESIRED   CURRENT   READY   AGE
+python-backend-65c745d7b8   5         5         5       98s
+python-backend-797d48586c   0         0         0       51m
+python-backend-7c8cf5f7d7   0         0         0       117s
+python-backend-b4c65774     0         0         0       9m54s
+python-backend-ff8d67f66    0         0         0       57m
+### History
+deployment.apps/python-backend 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+3         <none>
+6         <none>
+7         <none>
+
+### After
+{"application":"Kubernetes homework","message":"Hello from Python v2!"}
+
+{"application":"Kubernetes homework","message":"Hello from Python v2!"}
+
+{"application":"Kubernetes homework","message":"Hello from Python v2!"}
+
+{"hostname":"python-backend-65c745d7b8-t48wn","version":"2.0"}
+
+STATUS: deployed
+NAME                                     READY   STATUS        RESTARTS   AGE

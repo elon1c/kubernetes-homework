@@ -1,0 +1,25 @@
+### Before
+NAME                              READY   STATUS    RESTARTS   AGE
+python-backend-797d48586c-t6wlt   1/1     Running   0          39m
+python-backend-797d48586c-v4t9x   1/1     Running   0          39m
+
+### Deleting python-backend-797d48586c-t6wlt
+pod "python-backend-797d48586c-t6wlt" deleted from c3c9rd namespace
+
+### 2s later
+NAME                              READY   STATUS    RESTARTS   AGE
+python-backend-797d48586c-gzpjh   0/1     Running   0          2s
+python-backend-797d48586c-v4t9x   1/1     Running   0          39m
+
+### Service still answers
+{"hostname":"python-backend-797d48586c-v4t9x","version":"1.0"}
+{"hostname":"python-backend-797d48586c-v4t9x","version":"1.0"}
+{"hostname":"python-backend-797d48586c-v4t9x","version":"1.0"}
+{"hostname":"python-backend-797d48586c-v4t9x","version":"1.0"}
+
+### 15s later
+NAME                              READY   STATUS    RESTARTS   AGE
+python-backend-797d48586c-gzpjh   1/1     Running   0          17s
+python-backend-797d48586c-v4t9x   1/1     Running   0          39m
+NAME         REFERENCE                   TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+python-hpa   Deployment/python-backend   cpu: 2%/50%   2         5         2          45m

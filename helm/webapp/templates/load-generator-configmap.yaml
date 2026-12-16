@@ -1,0 +1,12 @@
+{{- $c := .Values.loadGenerator.config -}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Values.loadGenerator.configMapName }}
+  labels:
+    {{- include "hw.labels" . | nindent 4 }}
+data:
+  BACKEND_URL: {{ include "hw.backendUrl" . | quote }}
+  REQUEST_INTERVAL: {{ $c.requestInterval | quote }}
+  COMPUTE_DURATION: {{ $c.computeDuration | quote }}
+  CONCURRENT_REQUESTS: {{ $c.concurrentRequests | quote }}

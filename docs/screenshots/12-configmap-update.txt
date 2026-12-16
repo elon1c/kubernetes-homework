@@ -1,0 +1,19 @@
+### Before
+{"BACKEND_URL":"http://python-backend:8642","COMPUTE_DURATION":"5","CONCURRENT_REQUESTS":"3","REQUEST_INTERVAL":"1"}
+2026-12-16 13:05:33,138 INFO [load-generator] starting: target=http://python-backend:8642/api/compute interval=1.0s duration=5.0s concurrency=3
+
+### Patch ConfigMap + restart
+configmap/load-generator-config patched
+deployment.apps/python-load-generator restarted
+Waiting for deployment "python-load-generator" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "python-load-generator" rollout to finish: 1 old replicas are pending termination...
+deployment "python-load-generator" successfully rolled out
+
+### After
+{"BACKEND_URL":"http://python-backend:8642","COMPUTE_DURATION":"2","CONCURRENT_REQUESTS":"3","REQUEST_INTERVAL":"5"}
+2026-12-16 13:05:33,138 INFO [load-generator] starting: target=http://python-backend:8642/api/compute interval=1.0s duration=5.0s concurrency=3
+
+### New pod after restart: python-load-generator-5647887556-dg6rf
+NAME                                     READY   STATUS    RESTARTS   AGE
+python-load-generator-5647887556-dg6rf   1/1     Running   0          73s
+2026-12-16 13:05:52,431 INFO [load-generator] starting: target=http://python-backend:8642/api/compute interval=5.0s duration=2.0s concurrency=3

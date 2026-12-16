@@ -1,0 +1,6 @@
+# Medium load
+loadGenerator:
+  config:
+    requestInterval: 2
+    computeDuration: 5
+    concurrentRequests: 3

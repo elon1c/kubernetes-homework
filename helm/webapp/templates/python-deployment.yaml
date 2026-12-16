@@ -1,0 +1,64 @@
+{{- $p := .Values.python -}}
+{{- /*
+  The HPA owns the replica count after install. On upgrade we keep the live
+  value instead of resetting it to .Values.python.replicas (which would fight
+  the HPA). On the first install (or with the HPA disabled) the value is used.
+*/ -}}
+{{- $replicas := $p.replicas -}}
+{{- if .Values.hpa.enabled -}}
+{{- $live := (lookup "apps/v1" "Deployment" .Release.Namespace $p.name) | default dict -}}
+{{- $liveReplicas := dig "spec" "replicas" "" $live -}}
+{{- if $liveReplicas -}}
+{{- $replicas = $liveReplicas -}}
+{{- end -}}
+{{- end -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $p.name }}
+  labels:
+    app: {{ $p.name }}
+    {{- include "hw.labels" . | nindent 4 }}
+spec:
+  replicas: {{ $replicas }}
+  selector:
+    matchLabels:
+      app: {{ $p.name }}
+  template:
+    metadata:
+      labels:
+        app: {{ $p.name }}
+        {{- include "hw.labels" . | nindent 8 }}
+    spec:
+      containers:
+        - name: python-backend
+          image: {{ include "hw.pythonImage" . }}
+          imagePullPolicy: {{ $p.image.pullPolicy }}
+          env:
+            - name: APP_MODE
+              value: "server"
+            - name: GUNICORN_WORKERS
+              value: {{ $p.gunicorn.workers | quote }}
+            - name: GUNICORN_THREADS
+              value: {{ $p.gunicorn.threads | quote }}
+          ports:
+            - name: http
+              containerPort: {{ $p.containerPort }}
+          resources:
+            {{- toYaml $p.resources | nindent 12 }}
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            {{- toYaml $p.probes.readiness | nindent 12 }}
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            {{- toYaml $p.probes.liveness | nindent 12 }}
+          lifecycle:
+            preStop:
+              # keep serving while the endpoint is removed from the Service,
+              # otherwise Nginx gets 502 during a rolling update
+              exec:
+                command: ["sleep", "{{ $p.preStopSleepSeconds }}"]

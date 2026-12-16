@@ -1,0 +1,16 @@
+### Before
+NAME                              READY   STATUS    RESTARTS   AGE
+nginx-frontend-696999b47b-d9x2f   1/1     Running   0          31m
+
+### Deleting
+pod "nginx-frontend-696999b47b-d9x2f" deleted from c3c9rd namespace
+
+### Right after
+NAME                              READY   STATUS    RESTARTS   AGE
+nginx-frontend-696999b47b-khk24   1/1     Running   0          1s
+HTTP 200
+
+### 10s later
+NAME                              READY   STATUS    RESTARTS   AGE
+nginx-frontend-696999b47b-khk24   1/1     Running   0          11s
+HTTP 200

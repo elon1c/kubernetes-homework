@@ -1,0 +1,19 @@
+{{- $s := .Values.nginx.service -}}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.nginx.name }}
+  labels:
+    app: {{ .Values.nginx.name }}
+    {{- include "hw.labels" . | nindent 4 }}
+spec:
+  type: {{ $s.type }}
+  selector:
+    app: {{ .Values.nginx.name }}
+  ports:
+    - name: http
+      port: {{ $s.port }}
+      targetPort: {{ .Values.nginx.containerPort }}
+      {{- if and (eq $s.type "NodePort") $s.nodePort }}
+      nodePort: {{ $s.nodePort }}
+      {{- end }}

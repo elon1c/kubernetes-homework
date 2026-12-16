@@ -1,0 +1,7 @@
+Release "{{ .Release.Name }}" deployed to namespace "{{ .Release.Namespace }}".
+
+Frontend:  http://localhost:{{ .Values.nginx.service.nodePort }}   (Docker Desktop)
+Backend:   {{ include "hw.backendUrl" . }}  (in-cluster only)
+
+  kubectl get all,hpa -n {{ .Release.Namespace }}
+  kubectl top pods -n {{ .Release.Namespace }}

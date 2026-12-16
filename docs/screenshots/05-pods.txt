@@ -1,0 +1,27 @@
+NAME                                        READY   STATUS    RESTARTS   AGE
+pod/nginx-frontend-59757b775-ln6xv          1/1     Running   0          8m2s
+pod/python-backend-797d48586c-56ncc         0/1     Running   0          2s
+pod/python-backend-797d48586c-bnnh4         1/1     Running   0          62s
+pod/python-backend-797d48586c-t6wlt         1/1     Running   0          2m19s
+pod/python-backend-797d48586c-v4t9x         1/1     Running   0          2m25s
+pod/python-backend-797d48586c-zvz7r         1/1     Running   0          62s
+pod/python-load-generator-bdc97698d-lk546   1/1     Running   0          2m25s
+
+NAME                     TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+service/nginx-frontend   NodePort    10.106.107.169   <none>        80:31642/TCP   8m2s
+service/python-backend   ClusterIP   10.108.244.68    <none>        8642/TCP       8m2s
+
+NAME                                    READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/nginx-frontend          1/1     1            1           8m2s
+deployment.apps/python-backend          4/5     5            4           8m2s
+deployment.apps/python-load-generator   1/1     1            1           8m2s
+
+NAME                                               DESIRED   CURRENT   READY   AGE
+replicaset.apps/nginx-frontend-59757b775           1         1         1       8m2s
+replicaset.apps/python-backend-797d48586c          5         5         4       2m25s
+replicaset.apps/python-backend-ff8d67f66           0         0         0       8m2s
+replicaset.apps/python-load-generator-695b944566   0         0         0       8m2s
+replicaset.apps/python-load-generator-bdc97698d    1         1         1       2m25s
+
+NAME                                             REFERENCE                   TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/python-hpa   Deployment/python-backend   cpu: 182%/50%   2         5         4          8m2s

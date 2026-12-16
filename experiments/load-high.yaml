@@ -1,0 +1,6 @@
+# High load: long calculation, high concurrency, short pause -> HPA scales out
+loadGenerator:
+  config:
+    requestInterval: 1
+    computeDuration: 10
+    concurrentRequests: 10

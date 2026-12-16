@@ -1,0 +1,24 @@
+NAME         REFERENCE                   TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+python-hpa   Deployment/python-backend   cpu: 196%/50%   2         5         5          15m
+python-hpa   Deployment/python-backend   cpu: 199%/50%   2         5         5          16m
+python-hpa   Deployment/python-backend   cpu: 170%/50%   2         5         5          17m
+python-hpa   Deployment/python-backend   cpu: 227%/50%   2         5         5          18m
+python-hpa   Deployment/python-backend   cpu: 229%/50%   2         5         5          19m
+python-hpa   Deployment/python-backend   cpu: 238%/50%   2         5         5          20m
+python-hpa   Deployment/python-backend   cpu: 18%/50%    2         5         5          21m
+python-hpa   Deployment/python-backend   cpu: 17%/50%    2         5         5          22m
+python-hpa   Deployment/python-backend   cpu: 16%/50%    2         5         5          23m
+python-hpa   Deployment/python-backend   cpu: 15%/50%    2         5         5          24m
+python-hpa   Deployment/python-backend   cpu: 15%/50%    2         5         5          25m
+python-hpa   Deployment/python-backend   cpu: 37%/50%    2         5         2          26m
+python-hpa   Deployment/python-backend   cpu: 359%/50%   2         5         2          28m
+python-hpa   Deployment/python-backend   cpu: 103%/50%   2         5         4          29m
+python-hpa   Deployment/python-backend   cpu: 121%/50%   2         5         5          30m
+python-hpa   Deployment/python-backend   cpu: 373%/50%   2         5         5          31m
+python-hpa   Deployment/python-backend   cpu: 355%/50%   2         5         5          32m
+python-hpa   Deployment/python-backend   cpu: 415%/50%   2         5         5          33m
+python-hpa   Deployment/python-backend   cpu: 358%/50%   2         5         5          34m
+python-hpa   Deployment/python-backend   cpu: 2%/50%     2         5         5          35m
+python-hpa   Deployment/python-backend   cpu: 1%/50%     2         5         5          38m
+python-hpa   Deployment/python-backend   cpu: 2%/50%     2         5         5          39m
+python-hpa   Deployment/python-backend   cpu: 2%/50%     2         5         2          40m

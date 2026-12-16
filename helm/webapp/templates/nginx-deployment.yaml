@@ -1,0 +1,49 @@
+{{- $n := .Values.nginx -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $n.name }}
+  labels:
+    app: {{ $n.name }}
+    {{- include "hw.labels" . | nindent 4 }}
+spec:
+  replicas: {{ $n.replicas }}
+  selector:
+    matchLabels:
+      app: {{ $n.name }}
+  template:
+    metadata:
+      labels:
+        app: {{ $n.name }}
+        {{- include "hw.labels" . | nindent 8 }}
+      annotations:
+        # Restart Nginx automatically when its ConfigMap changes (helm upgrade)
+        checksum/config: {{ include (print $.Template.BasePath "/nginx-configmap.yaml") . | sha256sum }}
+    spec:
+      containers:
+        - name: nginx
+          image: {{ printf "%s:%s" $n.image.repository $n.image.tag }}
+          imagePullPolicy: {{ $n.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: {{ $n.containerPort }}
+          resources:
+            {{- toYaml $n.resources | nindent 12 }}
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 5
+          volumeMounts:
+            - name: nginx-config
+              mountPath: /etc/nginx/conf.d/default.conf
+              subPath: nginx.conf
+              readOnly: true
+            - name: nginx-config
+              mountPath: /usr/share/nginx/html/index.html
+              subPath: index.html
+              readOnly: true
+      volumes:
+        - name: nginx-config
+          configMap:
+            name: {{ $n.configMapName }}

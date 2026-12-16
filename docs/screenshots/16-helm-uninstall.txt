@@ -1,0 +1,29 @@
+### helm uninstall
+release "webapp" uninstalled
+
+### Resources left in namespace
+NAME                                         READY   STATUS        RESTARTS   AGE
+pod/nginx-frontend-7dcb7c645c-rb469          0/1     Completed     0          52s
+pod/python-backend-75bb6c46f9-96pn9          1/1     Terminating   0          20s
+pod/python-backend-75bb6c46f9-hq5zd          1/1     Terminating   0          20s
+pod/python-backend-75bb6c46f9-n9hgz          1/1     Terminating   0          52s
+pod/python-backend-75bb6c46f9-qpzgt          1/1     Terminating   0          52s
+pod/python-load-generator-5fcc9b7587-br4sm   1/1     Terminating   0          25s
+pod/python-load-generator-6f97778cdc-z6tr8   1/1     Terminating   0          52s
+
+NAME                         DATA   AGE
+configmap/kube-root-ca.crt   1      60m
+
+### Namespace still exists
+NAME     STATUS   AGE
+c3c9rd   Active   60m
+
+### helm list
+NAME	NAMESPACE	REVISION	UPDATED	STATUS	CHART	APP VERSION
+
+### Redeploy with the same script
+>>> Release 'webapp' not found in namespace 'c3c9rd' -> installing
+STATUS: deployed
+STATUS: deployed
+NAME                                     READY   STATUS        RESTARTS   AGE
+NAME                                         READY   STATUS        RESTARTS   AGE

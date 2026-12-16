@@ -1,0 +1,9 @@
+NAME                                    CPU(cores)   MEMORY(bytes)   
+nginx-frontend-59757b775-ln6xv          1m           8Mi             
+python-backend-797d48586c-bnnh4         61m          58Mi            
+python-backend-797d48586c-t6wlt         228m         58Mi            
+python-backend-797d48586c-v4t9x         436m         59Mi            
+python-backend-797d48586c-zvz7r         5m           58Mi            
+python-load-generator-bdc97698d-lk546   2m           30Mi            
+NAME             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+docker-desktop   800m         8%       1447Mi          18%         

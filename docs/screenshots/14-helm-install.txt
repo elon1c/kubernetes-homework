@@ -1,0 +1,139 @@
+Using v4.3.3+gcd79a89
+Kubernetes context: docker-desktop
+>>> Release 'webapp' not found in namespace 'c3c9rd' -> installing
+NAME: webapp
+LAST DEPLOYED: Wed Dec 16 14:12:53 2026
+NAMESPACE: c3c9rd
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+NOTES:
+Release "webapp" deployed to namespace "c3c9rd".
+
+Frontend:  http://localhost:31642   (Docker Desktop)
+Backend:   http://python-backend:8642  (in-cluster only)
+
+  kubectl get all,hpa -n c3c9rd
+  kubectl top pods -n c3c9rd
+
+NAME: webapp
+LAST DEPLOYED: Wed Dec 16 14:12:53 2026
+NAMESPACE: c3c9rd
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+RESOURCES:
+==> v1/Deployment
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+python-load-generator   1/1     1            1           6s
+nginx-frontend   1/1   1     1     6s
+python-backend   2/2   2     2     6s
+
+==> v1/Pod(related)
+NAME                                     READY   STATUS        RESTARTS   AGE
+python-load-generator-5647887556-p88sg   1/1     Terminating   0          2m46s
+python-load-generator-6f97778cdc-z6tr8   1/1     Running       0          6s
+nginx-frontend-7dcb7c645c-rb469   1/1   Running   0     6s
+python-backend-75bb6c46f9-n9hgz   1/1   Running   0     6s
+python-backend-75bb6c46f9-qpzgt   1/1   Running   0     6s
+
+==> v2/HorizontalPodAutoscaler
+NAME         REFERENCE                   TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+python-hpa   Deployment/python-backend   cpu: <unknown>/50%   2         5         0          6s
+
+==> v1/ConfigMap
+NAME                    DATA   AGE
+load-generator-config   4      6s
+nginx-config   2     6s
+
+==> v1/Service
+NAME             TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+nginx-frontend   NodePort   10.106.147.11   <none>        80:31642/TCP   6s
+python-backend   ClusterIP   10.102.70.130   <none>   8642/TCP   6s
+
+
+TEST SUITE: None
+NOTES:
+Release "webapp" deployed to namespace "c3c9rd".
+
+Frontend:  http://localhost:31642   (Docker Desktop)
+Backend:   http://python-backend:8642  (in-cluster only)
+
+  kubectl get all,hpa -n c3c9rd
+  kubectl top pods -n c3c9rd
+
+NAME                                         READY   STATUS        RESTARTS   AGE
+pod/nginx-frontend-7dcb7c645c-rb469          1/1     Running       0          6s
+pod/python-backend-75bb6c46f9-n9hgz          1/1     Running       0          6s
+pod/python-backend-75bb6c46f9-qpzgt          1/1     Running       0          6s
+pod/python-load-generator-5647887556-p88sg   1/1     Terminating   0          2m46s
+pod/python-load-generator-6f97778cdc-z6tr8   1/1     Running       0          6s
+
+NAME                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/nginx-frontend   NodePort    10.106.147.11   <none>        80:31642/TCP   6s
+service/python-backend   ClusterIP   10.102.70.130   <none>        8642/TCP       6s
+
+NAME                                    READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/nginx-frontend          1/1     1            1           6s
+deployment.apps/python-backend          2/2     2            2           6s
+deployment.apps/python-load-generator   1/1     1            1           6s
+
+NAME                                               DESIRED   CURRENT   READY   AGE
+replicaset.apps/nginx-frontend-7dcb7c645c          1         1         1       6s
+replicaset.apps/python-backend-75bb6c46f9          2         2         2       6s
+replicaset.apps/python-load-generator-6f97778cdc   1         1         1       6s
+
+NAME                                             REFERENCE                   TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/python-hpa   Deployment/python-backend   cpu: <unknown>/50%   2         5         0          6s
+
+NAME                              DATA   AGE
+configmap/kube-root-ca.crt        1      59m
+configmap/load-generator-config   4      6s
+configmap/nginx-config            2      6s
+
+### helm list
+NAME  	NAMESPACE	REVISION	UPDATED                             	STATUS  	CHART         	APP VERSION
+webapp	c3c9rd   	1       	2026-12-16 14:12:53.018763 +0100 CET	deployed	c3c9rdhw-0.1.0	1.0        
+
+### helm get values --all (excerpt)
+COMPUTED VALUES:
+hpa:
+  enabled: true
+  maxReplicas: 5
+  minReplicas: 2
+  name: python-hpa
+  targetCPUUtilizationPercentage: 50
+loadGenerator:
+  config:
+    computeDuration: 5
+    concurrentRequests: 3
+    requestInterval: 1
+  configMapName: load-generator-config
+  name: python-load-generator
+  replicas: 1
+  resources:
+    limits:
+      cpu: 200m
+      memory: 128Mi
+    requests:
+      cpu: 50m
+      memory: 64Mi
+nginx:
+  configMapName: nginx-config
+  containerPort: 80
+  image:
+    pullPolicy: IfNotPresent
+    repository: nginx
+    tag: 1.27-alpine
+  name: nginx-frontend
+  proxyReadTimeout: 60s
+  replicas: 1
+  resources:
+    limits:
+      cpu: 250m
+      memory: 128Mi
+    requests:
+      cpu: 50m
+      memory: 64Mi
+  service:

@@ -1,0 +1,82 @@
+# All tunables of the homework. Templates contain no hard-coded settings.
+# Namespace: given on the command line (deploy.sh -> --namespace c3c9rd --create-namespace).
+
+python:
+  name: python-backend
+  image:
+    repository: python-homework
+    tag: "2.0"
+    pullPolicy: IfNotPresent
+  replicas: 2                 # initial replica count; after install the HPA owns it
+  containerPort: 5000
+  preStopSleepSeconds: 5      # graceful removal from the Service on rollout
+  gunicorn:
+    workers: 2
+    threads: 8
+  service:
+    type: ClusterIP
+    port: 8642                # RandomPort-1
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "128Mi"
+    limits:
+      cpu: "500m"
+      memory: "256Mi"
+  probes:
+    readiness:
+      initialDelaySeconds: 3
+      periodSeconds: 5
+      timeoutSeconds: 3
+      failureThreshold: 3
+    liveness:
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      timeoutSeconds: 5
+      failureThreshold: 5
+
+hpa:
+  name: python-hpa
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 50
+
+nginx:
+  name: nginx-frontend
+  configMapName: nginx-config
+  image:
+    repository: nginx
+    tag: "1.27-alpine"
+    pullPolicy: IfNotPresent
+  replicas: 1
+  containerPort: 80
+  service:
+    type: NodePort
+    port: 80
+    nodePort: 31642           # RandomPort-2 (30000-32767)
+  proxyReadTimeout: 60s       # /api/compute can run up to 15 s
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "64Mi"
+    limits:
+      cpu: "250m"
+      memory: "128Mi"
+
+loadGenerator:
+  name: python-load-generator
+  configMapName: load-generator-config
+  replicas: 1                 # set to 0 to stop generating load
+  # uses python.image (same image, APP_MODE=load-generator)
+  config:
+    requestInterval: 1        # seconds between batches
+    computeDuration: 5        # seconds per /api/compute call
+    concurrentRequests: 3     # parallel requests per batch
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "64Mi"
+    limits:
+      cpu: "200m"
+      memory: "128Mi"

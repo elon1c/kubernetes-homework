@@ -1,0 +1,6 @@
+### Before
+<div class="foot">page version 1.0</div>
+deployment "nginx-frontend" successfully rolled out
+### After
+### After (re-check)
+<div class="foot">page version 2.0</div>
